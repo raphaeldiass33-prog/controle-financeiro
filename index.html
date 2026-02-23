@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i class='bx bxs-wallet-alt'></i>
+            <span>Minha Carteira</span>
+        </div>
+
+        <ul class="menu">
+            <li class="active">
+                <a href="#">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-transfer-alt'></i>
+                    <span>Transações</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-line-chart'></i>
+                    <span>Investimentos</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <div class="header-title">
+                <h2>Painel Financeiro</h2>
+                <p>Visão geral das suas finanças</p>
+            </div>
+
+            <div class="header-actions">
+    <div class="month-selector">
+        <i class='bx bx-chevron-left'></i>
+        <span>Fevereiro de 2026</span>
+        <i class='bx bx-chevron-right'></i>
+    </div>
+    
+    <button id="theme-toggle" class="btn-icon">
+        <i class='bx bx-moon'></i>
+    </button>
+
+    <button class="btn-new" onclick="focusForm()">
+        <i class='bx bx-plus'></i> Nova Transação
+    </button>
+</div>
+        </header>
+
+        <section class="overview-cards">
+            <div class="card card-saldo">
+                <div class="card-info">
+                    <h3>Saldo Total</h3>
+                    <p id="balance">R$ 0,00</p>
+                </div>
+                <div class="card-icon icon-saldo">
+                    <i class='bx bxs-bank'></i>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-info">
+                    <h3>Receitas</h3>
+                    <p id="money-plus" class="text-green">R$ 0,00</p>
+                </div>
+                <div class="card-icon icon-green">
+                    <i class='bx bx-trending-up'></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-info">
+                    <h3>Despesas</h3>
+                    <p id="money-minus" class="text-red">R$ 0,00</p>
+                </div>
+                <div class="card-icon icon-red">
+                    <i class='bx bx-trending-down'></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-info">
+                    <h3>Investido (FIIs/Ações)</h3>
+                    <p id="money-invest" class="text-purple">R$ 0,00</p>
+                </div>
+                <div class="card-icon icon-purple">
+                    <i class='bx bx-rocket'></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            
+            <div class="transactions-container">
+                <div class="section-header">
+                    <h3>Transações Recentes</h3>
+                </div>
+                <ul id="list" class="transaction-list">
+                   </ul>
+            </div>
+
+            <div class="form-container">
+                 <div class="section-header">
+                    <h3>Adicionar Movimentação</h3>
+                </div>
+                <form id="form">
+                    <div class="form-control">
+                        <label for="text">Descrição</label>
+                        <input type="text" id="text" placeholder="Ex: Aluguel, Dividendos FII..." required />
+                    </div>
+                    <div class="form-control">
+                        <label for="amount">Valor (R$)</label>
+                        <input type="number" id="amount" placeholder="Ex: 150.00" step="0.01" required />
+                    </div>
+                    <div class="form-group-inline">
+                        <div class="form-control" style="flex: 1;">
+                             <label for="type">Tipo</label>
+                            <select id="type">
+                                <option value="receita">Receita (+)</option>
+                                <option value="despesa">Despesa (-)</option>
+                                <option value="investimento">Aporte/Investimento</option>
+                            </select>
+                        </div>
+                        <input type="hidden" id="transaction-date">
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Confirmar</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Pequeno script inline apenas para focar no formulário ao clicar no botão do header
+        function focusForm() {
+            document.getElementById('text').focus();
+        }
+    </script>
+</body>
+</html>
